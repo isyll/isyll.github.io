@@ -6,23 +6,27 @@ export interface Skill {
 const skills: Skill[] = [
   {
     category: 'Programming Languages',
-    skills: ['TypeScript', 'JavaScript', 'Java'],
+    skills: ['TypeScript', 'JavaScript', 'Java', 'Dart'],
+  },
+  {
+    category: 'Frontend',
+    skills: [
+      'React',
+      'Next.js',
+      'Angular',
+      'HTML',
+      'CSS',
+      'Tailwind CSS',
+      'Sass',
+    ],
+  },
+  {
+    category: 'Backend',
+    skills: ['Spring Boot', 'Laravel', 'Symfony', 'Django'],
   },
   {
     category: 'Mobile Development',
     skills: ['Flutter'],
-  },
-  {
-    category: 'Backend',
-    skills: ['Spring Boot'],
-  },
-  {
-    category: 'Markup & Style',
-    skills: ['HTML', 'CSS', 'Sass'],
-  },
-  {
-    category: 'Frameworks',
-    skills: ['Next.js', 'Angular', 'Symfony', 'Laravel'],
   },
 ]
 

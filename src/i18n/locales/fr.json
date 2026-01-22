@@ -1,0 +1,155 @@
+{
+  "common": {
+    "loading": "Chargement...",
+    "error": "Une erreur est survenue",
+    "noResults": "Aucun résultat trouvé",
+    "viewMore": "Voir plus",
+    "contactMe": "Me contacter",
+    "days": "jours",
+    "viewPdf": "Voir le PDF"
+  },
+  "nav": {
+    "skills": "Compétences",
+    "projects": "Projets",
+    "experiences": "Expériences",
+    "education": "Formation",
+    "cv": "CV"
+  },
+  "meta": {
+    "title": "Ibrahima Sylla - Développeur logiciel",
+    "description": "Développeur Full-Stack spécialisé dans les applications web et mobiles modernes. Découvrez mes projets, compétences et parcours professionnel."
+  },
+  "home": {
+    "availableBadge": "Disponible pour de nouvelles opportunités",
+    "greeting": "Bonjour, je suis",
+    "name": "Ibrahima",
+    "role": "Développeur Full-Stack",
+    "bio": "Je crée des expériences web et mobiles modernes avec un code propre et un design réfléchi. Passionné par la création de produits qui font la différence.",
+    "location": "Dakar, Sénégal",
+    "viewProjects": "Voir les projets",
+    "downloadCv": "Télécharger le CV",
+    "softwareDeveloper": "Développeur logiciel",
+    "technologiesTitle": "Technologies que j'utilise",
+    "stats": {
+      "yearsExperience": "Années d'expérience",
+      "projectsCompleted": "Projets réalisés",
+      "technologiesMastered": "Technologies maîtrisées"
+    }
+  },
+  "skills": {
+    "title": "Compétences & Expertise",
+    "subtitle": "Technologies et outils que j'utilise pour donner vie aux idées",
+    "searchPlaceholder": "Rechercher des compétences...",
+    "noResults": "Aucune compétence trouvée pour « {query} »",
+    "categories": {
+      "programmingLanguages": "Langages de programmation",
+      "frontend": "Frontend",
+      "backend": "Backend",
+      "mobileDevelopment": "Développement mobile"
+    }
+  },
+  "projects": {
+    "title": "Projets",
+    "subtitle": "Une collection de projets que j'ai réalisés",
+    "searchPlaceholder": "Rechercher des projets...",
+    "noResults": "Aucun projet ne correspond à vos critères",
+    "types": {
+      "mobileApp": "Application mobile",
+      "singlePageApp": "Application web",
+      "webApp": "Application web"
+    },
+    "items": {
+      "wave-clone": {
+        "name": "Clone de Wave",
+        "description": "Un clone de la célèbre application de transfert d'argent Wave."
+      },
+      "my-portfolio": {
+        "name": "Mon Portfolio",
+        "description": "Mon site portfolio personnel présentant mon travail et mes compétences."
+      },
+      "vlsm-calculator": {
+        "name": "Calculateur VLSM",
+        "description": "Un outil d'allocation efficace d'adresses IP utilisant le masquage de sous-réseau à longueur variable (VLSM)."
+      }
+    }
+  },
+  "experiences": {
+    "title": "Expérience",
+    "subtitle": "Mon parcours professionnel et mes étapes de carrière",
+    "searchPlaceholder": "Rechercher des expériences...",
+    "noResults": "Aucune expérience trouvée pour « {query} »",
+    "workModes": {
+      "onSite": "Sur site",
+      "remote": "Télétravail",
+      "hybrid": "Hybride"
+    },
+    "contracts": {
+      "fullTime": "Temps plein",
+      "partTime": "Temps partiel",
+      "freelance": "Freelance",
+      "internship": "Stage"
+    },
+    "now": "Maintenant",
+    "stillInDate": "En cours",
+    "items": {
+      "sonatel-internship": {
+        "name": "Développeur Full-stack",
+        "description": "Développement d'applications d'entreprise pour les employés du groupe avec une architecture microservices et des API REST."
+      },
+      "kati360-internship": {
+        "name": "Développeur React",
+        "description": "Création de sites e-commerce performants basés sur les technologies React."
+      },
+      "dscale-freelance": {
+        "name": "Développeur Web",
+        "description": "Développement de sites web modernes avec Next.js et des CMS comme WordPress."
+      },
+      "softvalley-labs": {
+        "name": "Développeur logiciel",
+        "description": "Développement d'applications professionnelles sur un large éventail de technologies."
+      }
+    }
+  },
+  "education": {
+    "title": "Formation",
+    "subtitle": "Mon parcours académique et mes certifications",
+    "searchPlaceholder": "Rechercher une formation...",
+    "noResults": "Aucune formation trouvée pour « {query} »",
+    "items": {
+      "network-diploma": {
+        "name": "DTS en Administration et Gestion des Réseaux"
+      },
+      "sonatel-academy": {
+        "name": "Certificat professionnel de spécialisation en développement web/mobile"
+      },
+      "bachelor-network": {
+        "name": "Licence en Administration et Gestion des Réseaux"
+      },
+      "master-cs": {
+        "name": "Master en Génie Logiciel"
+      }
+    }
+  },
+  "cv": {
+    "title": "CV",
+    "subtitle": "Téléchargez mon CV pour en savoir plus sur mes qualifications",
+    "englishVersion": "Version anglaise",
+    "englishDescription": "CV complet en anglais pour les opportunités internationales",
+    "frenchVersion": "Version française",
+    "frenchDescription": "CV complet en français pour les opportunités francophones",
+    "differentFormat": "Besoin d'un autre format ?",
+    "differentFormatDescription": "N'hésitez pas à me contacter si vous avez besoin de mon CV dans un format différent ou si vous avez des questions."
+  },
+  "footer": {
+    "navigation": "Navigation",
+    "connect": "Réseaux",
+    "rights": "Tous droits réservés.",
+    "builtWith": "Conçu avec passion en React.js",
+    "bio": "Développeur full-stack créant des expériences web et mobiles modernes avec le souci du détail."
+  },
+  "header": {
+    "toggleDarkMode": "Changer de thème",
+    "toggleMenu": "Ouvrir le menu",
+    "selectLanguage": "Choisir la langue"
+  }
+}

@@ -1,25 +1,32 @@
-import Heading1 from '@/components/custom/Heading1'
-import SearchInput from '@/components/custom/SearchInput'
-import { getAsset } from '@/data/assets'
-import classes from '@/data/classes'
+import { motion } from 'framer-motion'
 import experiences, { Experience } from '@/data/experiences'
-import useSearch from '@/hooks/useSearch'
-import { cn, getRandomItem } from '@/lib/utils'
-import { useMemo } from 'react'
-import { IoLocationOutline } from 'react-icons/io5'
-import { FiClock } from 'react-icons/fi'
-import Tilt from 'react-parallax-tilt'
-import { Bolt } from 'lucide-react'
-import { PiBuildings } from 'react-icons/pi'
-import { FaNetworkWired } from 'react-icons/fa6'
-import { MdOutlineDateRange } from 'react-icons/md'
-import { Navigate, useParams } from 'react-router-dom'
+import { MotionDiv, StaggerContainer, StaggerItem } from '@/components/motion'
+import { useState, useMemo } from 'react'
 import {
-  Tooltip,
-  TooltipContent,
-  TooltipProvider,
-  TooltipTrigger,
-} from '@/components/ui/tooltip'
+  Search,
+  Briefcase,
+  MapPin,
+  Building2,
+  Calendar,
+  Clock,
+  ArrowRight,
+} from 'lucide-react'
+import { Navigate, useParams } from 'react-router-dom'
+import { cn } from '@/lib/utils'
+import { useTranslation } from 'react-i18next'
+
+const contractKeyMap: Record<string, string> = {
+  'Full-time': 'fullTime',
+  'Part-time': 'partTime',
+  Freelance: 'freelance',
+  Internship: 'internship',
+}
+
+const workModeKeyMap: Record<string, string> = {
+  'On site': 'onSite',
+  'Remote work': 'remote',
+  Hybrid: 'hybrid',
+}
 
 export default function Experiences() {
   const { slug } = useParams()
@@ -31,178 +38,212 @@ export default function Experiences() {
   return <ExperiencesList />
 }
 
-type ExperiencePageProps = {
+interface ExperiencePageProps {
   slug: string
 }
 
 function ExperiencePage({ slug }: ExperiencePageProps) {
-  const exp = experiences.find((item) => item.slug === slug)!
+  const { t } = useTranslation()
+  const exp = experiences.find((item) => item.slug === slug)
 
   if (!exp) {
-    return <Navigate to='/' replace />
+    return <Navigate to='/experiences' replace />
   }
 
-  return <div>name: {exp.name}</div>
-}
-
-function ExperiencesList() {
-  const { searchValue, handleSearch } = useSearch('')
+  const expName = t(`experiences.items.${slug}.name`, {
+    defaultValue: exp.name,
+  })
+  const expDescription = t(`experiences.items.${slug}.description`, {
+    defaultValue: exp.description,
+  })
 
   return (
-    <div className={cn(classes.rootPadding, classes.content)}>
-      <Heading1>Experiences</Heading1>
-      <SearchInput
-        placeholder='Search...'
-        onChange={handleSearch}
-        value={searchValue}
-      />
-      <div className='w-full relative flex flex-col gap-10 items-center'>
-        <div className='hidden md:flex absolute -z-10 top-0 bottom-0 w-[0.5px] bg-primary-dark dark:bg-primary-light' />
-        {experiences
-          .filter((item) => {
-            const value = searchValue.trim().toLocaleLowerCase()
-
-            if (value.length > 0) {
-              return (
-                item.name.toLocaleLowerCase().includes(value) ||
-                item.company.toLocaleLowerCase().includes(value)
-              )
-            }
-
-            return true
-          })
-          .map((exp, index) => {
-            const start = index % 2 === 0
-
-            return (
-              <div
-                key={index}
-                className={cn('w-full flex gap-1 items-center px-2 md:px-0', {
-                  'flex-row-reverse': !start,
-                })}
-              >
-                <ExpCard exp={exp} className='flex-1' />
-                <div className='p-3 bg-white dark:bg-black hidden md:inline'>
-                  <Bolt
-                    className='text-primary-light dark:text-primary-dark'
-                    size={16}
-                  />
-                </div>
-                <div className='flex-1 hidden md:flex' />
-              </div>
-            )
-          })}
-      </div>
+    <div className='section-container section-padding'>
+      <MotionDiv className='max-w-4xl mx-auto'>
+        <h1 className='text-4xl font-bold mb-4'>{expName}</h1>
+        <p className='text-muted-foreground text-lg'>{expDescription}</p>
+      </MotionDiv>
     </div>
   )
 }
 
-interface ExpCardProps {
-  exp: Experience
-  className?: string
-}
+function ExperiencesList() {
+  const { t } = useTranslation()
+  const [searchValue, setSearchValue] = useState('')
 
-function ExpCard({ exp, className }: ExpCardProps) {
-  const mainTech = exp.techs[0]
-  const asset = useMemo(
-    () => getAsset(mainTech) ?? getAsset('noImg')!,
-    [mainTech],
-  )
-  const img = getAsset('noImg')!
-  const line = (
-    <div className='h-[0.5px] w-full bg-primary-dark dark:bg-primary-light dark:brightness-150' />
-  )
+  const filtered = useMemo(() => {
+    const value = searchValue.trim().toLowerCase()
+    if (!value) return experiences
+    return experiences.filter(
+      (item) =>
+        item.name.toLowerCase().includes(value) ||
+        item.company.toLowerCase().includes(value),
+    )
+  }, [searchValue])
 
   return (
-    <Tilt
-      tiltMaxAngleX={10}
-      tiltMaxAngleY={10}
-      glareEnable={true}
-      glareMaxOpacity={0.3}
-      glareColor={
-        ['#000000', '#ffffff'].includes(asset.primaryColor)
-          ? getRandomItem(['red', 'blue', 'green', 'yellow', 'brown', 'pink'])
-          : asset.primaryColor
-      }
-      glarePosition='all'
-      scale={1}
-      transitionSpeed={1000}
-      className={className}
+    <div className='section-container section-padding'>
+      <MotionDiv className='max-w-2xl mx-auto text-center mb-16'>
+        <div className='inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-accent/10 text-accent mb-6'>
+          <Briefcase size={28} />
+        </div>
+        <h1 className='text-4xl sm:text-5xl font-bold tracking-tight mb-4'>
+          {t('experiences.title')}
+        </h1>
+        <p className='text-lg text-muted-foreground'>
+          {t('experiences.subtitle')}
+        </p>
+      </MotionDiv>
+
+      <MotionDiv delay={0.1} className='max-w-md mx-auto mb-16'>
+        <div className='relative'>
+          <Search
+            size={20}
+            className='absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground'
+          />
+          <input
+            type='text'
+            placeholder={t('experiences.searchPlaceholder')}
+            value={searchValue}
+            onChange={(e) => setSearchValue(e.target.value)}
+            className='input-base pl-12'
+          />
+        </div>
+      </MotionDiv>
+
+      <div className='max-w-3xl mx-auto'>
+        <StaggerContainer className='relative'>
+          <div className='absolute left-8 md:left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-accent/50 via-border dark:via-border-dark to-transparent hidden sm:block' />
+
+          {filtered.map((exp, index) => (
+            <StaggerItem key={index}>
+              <ExperienceCard exp={exp} index={index} />
+            </StaggerItem>
+          ))}
+        </StaggerContainer>
+      </div>
+
+      {filtered.length === 0 && (
+        <MotionDiv className='text-center py-20'>
+          <p className='text-muted-foreground text-lg'>
+            {t('experiences.noResults', { query: searchValue })}
+          </p>
+        </MotionDiv>
+      )}
+    </div>
+  )
+}
+
+interface ExperienceCardProps {
+  exp: Experience
+  index: number
+}
+
+function ExperienceCard({ exp, index }: ExperienceCardProps) {
+  const { t } = useTranslation()
+  const isLeft = index % 2 === 0
+
+  const expName = t(`experiences.items.${exp.slug}.name`, {
+    defaultValue: exp.name,
+  })
+  const expDescription = t(`experiences.items.${exp.slug}.description`, {
+    defaultValue: exp.description,
+  })
+
+  const getContractLabel = (contract: string) => {
+    const key = contractKeyMap[contract]
+    return key ? t(`experiences.contracts.${key}`) : contract
+  }
+
+  const getWorkModeLabel = (workMode: string) => {
+    const key = workModeKeyMap[workMode]
+    return key ? t(`experiences.workModes.${key}`) : workMode
+  }
+
+  const getEndDateLabel = (endDate: string) => {
+    if (endDate === 'Now') return t('experiences.now')
+    return endDate
+  }
+
+  const getDurationLabel = (duration: string) => {
+    if (duration === 'Still in date') return t('experiences.stillInDate')
+    return duration
+  }
+
+  return (
+    <div
+      className={cn(
+        'relative flex items-center mb-12 last:mb-0',
+        'flex-col sm:flex-row',
+        isLeft ? 'sm:flex-row' : 'sm:flex-row-reverse',
+      )}
     >
-      <div
-        // href={`/#/experiences/${exp.slug}`}
-        className={cn(
-          'flex flex-col border border-primary-dark dark:border-primary-light rounded-lg h-[400px] p-6 cursor-default bg-white dark:bg-black hover:brightness-100 hover:dark:brightness-200',
-        )}
-      >
-        <div className='flex items-start gap-4 h-full'>
-          <img src={img.url} alt={img.name} width={52} />
-          <div className='flex flex-col gap-2'>
-            <h3 className='font-bold text-lg'>{exp.name}</h3>
-            <div className='flex gap-2 flex-wrap mt-2'>
-              {[
-                {
-                  icon: <IoLocationOutline size={14} />,
-                  text: exp.location,
-                },
-                {
-                  icon: <PiBuildings size={14} />,
-                  text: exp.contract,
-                },
-                {
-                  icon: <FaNetworkWired size={14} />,
-                  text: exp.workMode,
-                },
-              ].map((item, index) => {
-                return (
-                  <div
-                    key={index}
-                    className='flex gap-1 items-center border border-primary-dark dark:border-primary-light rounded-full bg-transparent hover:bg-primary-dark hover:dark:bg-primary-light p-1 px-2 text-[10px] transition-colors'
-                  >
-                    {item.icon}
-                    {item.text}
-                  </div>
-                )
-              })}
+      <div className='absolute left-8 md:left-1/2 w-4 h-4 -translate-x-1/2 rounded-full bg-accent border-4 border-background dark:border-background-dark z-10 hidden sm:block' />
+
+      <div className={cn('w-full sm:w-1/2', isLeft ? 'sm:pr-12' : 'sm:pl-12')}>
+        <motion.div
+          whileHover={{ y: -4 }}
+          transition={{ duration: 0.3, ease: [0.25, 0.1, 0.25, 1] }}
+          className='card-interactive p-6'
+        >
+          <div className='flex items-start justify-between mb-4'>
+            <span
+              className={cn(
+                'badge text-xs font-semibold',
+                exp.contract === 'Full-time'
+                  ? 'bg-green-500/10 text-green-600 dark:text-green-400'
+                  : exp.contract === 'Freelance'
+                    ? 'bg-purple-500/10 text-purple-600 dark:text-purple-400'
+                    : 'bg-accent/10 text-accent',
+              )}
+            >
+              {getContractLabel(exp.contract)}
+            </span>
+            <span className='text-xs text-muted-foreground'>
+              {getWorkModeLabel(exp.workMode)}
+            </span>
+          </div>
+
+          <h3 className='text-xl font-semibold mb-1'>{expName}</h3>
+
+          <div className='flex items-center gap-2 text-accent mb-4'>
+            <Building2 size={16} />
+            <span className='font-medium'>{exp.company}</span>
+          </div>
+
+          <p className='text-muted-foreground text-sm leading-relaxed mb-4'>
+            {expDescription}
+          </p>
+
+          <div className='space-y-2 text-sm text-muted-foreground mb-4'>
+            <div className='flex items-center gap-2'>
+              <MapPin size={14} />
+              <span>{exp.location}</span>
             </div>
-            <div className='flex gap-1 items-center mt-4'>
-              <MdOutlineDateRange />
-              <div className='w-1' />
-              {exp.startDate} &ndash; {exp.endDate}
+            <div className='flex items-center gap-2'>
+              <Calendar size={14} />
+              <span>
+                {exp.startDate} <ArrowRight size={12} className='inline' />{' '}
+                {getEndDateLabel(exp.endDate)}
+              </span>
             </div>
-            {line}
-            <div className='flex gap-1 items-center'>
-              <FiClock />
-              <div className='w-1' />
-              {exp.duration}
-            </div>
-            {line}
-            <div className='my-4'>{exp.description}</div>
-            <div className='flex gap-4'>
-              {exp.techs.map((tech, index) => {
-                const asset = getAsset(tech)
-                return asset ? (
-                  <TooltipProvider delayDuration={0}>
-                    <Tooltip>
-                      <TooltipTrigger asChild>
-                        <div
-                          key={index}
-                          className='flex justify-center items-center cursor-pointer p-1 border border-primary-dark dark:border-primary-light rounded-xl'
-                        >
-                          <img src={asset.url} width={28} />
-                        </div>
-                      </TooltipTrigger>
-                      <TooltipContent>
-                        <p>{tech}</p>
-                      </TooltipContent>
-                    </Tooltip>
-                  </TooltipProvider>
-                ) : null
-              })}
+            <div className='flex items-center gap-2'>
+              <Clock size={14} />
+              <span>{getDurationLabel(exp.duration)}</span>
             </div>
           </div>
-        </div>
+
+          <div className='flex flex-wrap gap-2'>
+            {exp.techs.slice(0, 4).map((tech, techIndex) => (
+              <span key={techIndex} className='badge text-xs'>
+                {tech}
+              </span>
+            ))}
+          </div>
+        </motion.div>
       </div>
-    </Tilt>
+
+      <div className='hidden sm:block sm:w-1/2' />
+    </div>
   )
 }

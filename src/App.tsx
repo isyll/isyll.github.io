@@ -7,27 +7,33 @@ import Projects from '@/pages/Projects'
 import Experiences from '@/pages/Experiences'
 import Cv from '@/pages/Cv'
 import Skills from '@/pages/Skills'
+import { useEffect } from 'react'
 
 export default function App() {
   const { isDarkMode } = useDarkMode()
-  if (isDarkMode) {
-    document.documentElement.classList.add('dark')
-  } else document.documentElement.classList.remove('dark')
+
+  useEffect(() => {
+    if (isDarkMode) {
+      document.documentElement.classList.add('dark')
+    } else {
+      document.documentElement.classList.remove('dark')
+    }
+  }, [isDarkMode])
 
   return (
     <HashRouter>
       <Routes>
         <Route path='/' element={<Layout />}>
           <Route index element={<Home />} />
-          <Route path='/skills' element={<Skills />} />
-          <Route path='/education' element={<Education />} />
-          <Route path='/projects' element={<Projects />}>
+          <Route path='skills' element={<Skills />} />
+          <Route path='education' element={<Education />} />
+          <Route path='projects' element={<Projects />}>
             <Route path=':slug' element={<Projects />} />
           </Route>
-          <Route path='/experiences' element={<Experiences />}>
+          <Route path='experiences' element={<Experiences />}>
             <Route path=':slug' element={<Experiences />} />
           </Route>
-          <Route path='/cv' element={<Cv />} />
+          <Route path='cv' element={<Cv />} />
         </Route>
       </Routes>
     </HashRouter>

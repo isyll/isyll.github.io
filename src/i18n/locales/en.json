@@ -1,0 +1,155 @@
+{
+  "common": {
+    "loading": "Loading...",
+    "error": "An error occurred",
+    "noResults": "No results found",
+    "viewMore": "View more",
+    "contactMe": "Contact Me",
+    "days": "days",
+    "viewPdf": "View PDF"
+  },
+  "nav": {
+    "skills": "Skills",
+    "projects": "Projects",
+    "experiences": "Experiences",
+    "education": "Education",
+    "cv": "CV"
+  },
+  "meta": {
+    "title": "Ibrahima Sylla - Software Developer",
+    "description": "Full-Stack Developer specializing in modern web and mobile applications. Explore my projects, skills, and professional experience."
+  },
+  "home": {
+    "availableBadge": "Available for new opportunities",
+    "greeting": "Hi, I'm",
+    "name": "Ibrahima",
+    "role": "Full-Stack Developer",
+    "bio": "I craft modern web and mobile experiences with clean code and thoughtful design. Passionate about building products that make a difference.",
+    "location": "Dakar, Senegal",
+    "viewProjects": "View Projects",
+    "downloadCv": "Download CV",
+    "softwareDeveloper": "Software Developer",
+    "technologiesTitle": "Technologies I work with",
+    "stats": {
+      "yearsExperience": "Years Experience",
+      "projectsCompleted": "Projects Completed",
+      "technologiesMastered": "Technologies Mastered"
+    }
+  },
+  "skills": {
+    "title": "Skills & Expertise",
+    "subtitle": "Technologies and tools I use to bring ideas to life",
+    "searchPlaceholder": "Search skills...",
+    "noResults": "No skills found matching \"{query}\"",
+    "categories": {
+      "programmingLanguages": "Programming Languages",
+      "frontend": "Frontend",
+      "backend": "Backend",
+      "mobileDevelopment": "Mobile Development"
+    }
+  },
+  "projects": {
+    "title": "Projects",
+    "subtitle": "A collection of projects I've built and contributed to",
+    "searchPlaceholder": "Search projects...",
+    "noResults": "No projects found matching your criteria",
+    "types": {
+      "mobileApp": "Mobile App",
+      "singlePageApp": "Single Page App",
+      "webApp": "Web App"
+    },
+    "items": {
+      "wave-clone": {
+        "name": "Wave Clone",
+        "description": "A clone of the famous money transfer app Wave."
+      },
+      "my-portfolio": {
+        "name": "My Portfolio",
+        "description": "My personal portfolio website showcasing my work and skills."
+      },
+      "vlsm-calculator": {
+        "name": "VLSM Calculator",
+        "description": "A tool for efficient IP address allocation using Variable Length Subnet Masking (VLSM)."
+      }
+    }
+  },
+  "experiences": {
+    "title": "Experience",
+    "subtitle": "My professional journey and career milestones",
+    "searchPlaceholder": "Search experiences...",
+    "noResults": "No experiences found matching \"{query}\"",
+    "workModes": {
+      "onSite": "On site",
+      "remote": "Remote work",
+      "hybrid": "Hybrid"
+    },
+    "contracts": {
+      "fullTime": "Full-time",
+      "partTime": "Part-time",
+      "freelance": "Freelance",
+      "internship": "Internship"
+    },
+    "now": "Now",
+    "stillInDate": "Still in date",
+    "items": {
+      "sonatel-internship": {
+        "name": "Full-stack Developer",
+        "description": "Working on enterprise applications for the group's employees using microservices architecture and REST APIs."
+      },
+      "kati360-internship": {
+        "name": "React Developer",
+        "description": "Building high-performance e-commerce websites using React technologies."
+      },
+      "dscale-freelance": {
+        "name": "Web Developer",
+        "description": "Developing modern websites with Next.js and CMS solutions like WordPress."
+      },
+      "softvalley-labs": {
+        "name": "Software Developer",
+        "description": "Developing professional applications across a wide range of technologies."
+      }
+    }
+  },
+  "education": {
+    "title": "Education",
+    "subtitle": "My academic background and certifications",
+    "searchPlaceholder": "Search education...",
+    "noResults": "No education found matching \"{query}\"",
+    "items": {
+      "network-diploma": {
+        "name": "Advanced Technician Diploma in Network Administration and Management"
+      },
+      "sonatel-academy": {
+        "name": "Professional certificate of specialization in web/mobile development"
+      },
+      "bachelor-network": {
+        "name": "Bachelor's degree in Network Administration and Management"
+      },
+      "master-cs": {
+        "name": "Master in Computer Science"
+      }
+    }
+  },
+  "cv": {
+    "title": "Resume",
+    "subtitle": "Download my resume to learn more about my qualifications",
+    "englishVersion": "English Version",
+    "englishDescription": "Full resume in English for international opportunities",
+    "frenchVersion": "French Version",
+    "frenchDescription": "Complete CV in French for French-speaking opportunities",
+    "differentFormat": "Need a different format?",
+    "differentFormatDescription": "Feel free to reach out if you need my resume in a different format or have any questions."
+  },
+  "footer": {
+    "navigation": "Navigation",
+    "connect": "Connect",
+    "rights": "All rights reserved.",
+    "builtWith": "Built with precision and care",
+    "bio": "Full-stack developer crafting modern web and mobile experiences with attention to detail."
+  },
+  "header": {
+    "toggleDarkMode": "Toggle dark mode",
+    "toggleMenu": "Toggle menu",
+    "selectLanguage": "Select language"
+  }
+}
