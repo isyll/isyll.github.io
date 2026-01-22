@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion'
 import socialLinks from '@/data/social-links'
-import { ArrowRight, Download, MapPin, Sparkles } from 'lucide-react'
+import { ArrowRight, Download, MapPin } from 'lucide-react'
 import { NavLink } from 'react-router-dom'
 import { MotionDiv, StaggerContainer, StaggerItem } from '@/components/motion'
 import skills from '@/data/skills'
@@ -16,10 +16,10 @@ export default function Home() {
       <section className='section-container section-padding'>
         <div className='grid lg:grid-cols-2 gap-12 lg:gap-20 items-center'>
           <div className='space-y-8'>
-            <MotionDiv className='inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent/10 text-accent text-sm font-medium'>
+            {/* <MotionDiv className='inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent/10 text-accent text-sm font-medium'>
               <Sparkles size={16} />
               <span>{t('home.availableBadge')}</span>
-            </MotionDiv>
+            </MotionDiv> */}
 
             <div className='space-y-4'>
               <MotionDiv delay={0.1}>
@@ -102,7 +102,7 @@ export default function Home() {
                   </p>
                 </div>
                 <div className='flex gap-2'>
-                  {['React', 'TypeScript', 'Flutter'].map((tech, i) => (
+                  {['Java', 'Next.js', 'Flutter', 'Golang'].map((tech, i) => (
                     <span key={i} className='badge text-xs'>
                       {tech}
                     </span>

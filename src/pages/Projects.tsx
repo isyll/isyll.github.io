@@ -70,15 +70,17 @@ function ProjectsList() {
   }
 
   const filtered = useMemo(() => {
+    const searchTerm = searchValue.trim().toLowerCase()
+
     return projects
-      .filter((project) =>
-        project.techs.some((tech) =>
-          selectedTechs.length > 0 ? selectedTechs.includes(tech) : true,
-        ),
-      )
-      .filter((project) =>
-        project.name.toLowerCase().includes(searchValue.trim().toLowerCase()),
-      )
+      .filter((project) => {
+        if (selectedTechs.length === 0) return true
+        return project.techs.some((tech) => selectedTechs.includes(tech))
+      })
+      .filter((project) => {
+        if (!searchTerm) return true
+        return project.name.toLowerCase().includes(searchTerm)
+      })
   }, [searchValue, selectedTechs])
 
   return (

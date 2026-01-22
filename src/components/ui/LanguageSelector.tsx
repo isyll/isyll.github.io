@@ -10,8 +10,14 @@ export default function LanguageSelector() {
   const [isOpen, setIsOpen] = useState(false)
   const dropdownRef = useRef<HTMLDivElement>(null)
 
-  const currentLanguage =
-    languages.find((lang) => lang.code === i18n.language) || languages[0]
+  // Get current language, handling language variants like 'fr-FR' -> 'fr'
+  const getCurrentLanguage = () => {
+    const currentLang = i18n.language || 'en'
+    const langCode = currentLang.split('-')[0] as LanguageCode
+    return languages.find((lang) => lang.code === langCode) || languages[0]
+  }
+
+  const currentLanguage = getCurrentLanguage()
 
   const handleLanguageChange = (code: LanguageCode) => {
     i18n.changeLanguage(code)
